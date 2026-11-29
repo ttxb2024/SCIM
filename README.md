@@ -23,8 +23,8 @@ python scripts/download_assets.py --asset-dir downloads --group scim-data --down
 ```
 
 Groups: `scim-data`, `scim-checkpoints`, `scim-features-bindingdb`,
-`scim-features-screening-train`, `scim-features-dude`, `scim-features-lit-pcba`
-and optional `scim-predictions`. Extraction fills `data/`, `features/` and
+`scim-features-screening-train`, `scim-features-dude` and `scim-features-lit-pcba`.
+Extraction fills `data/`, `features/` and
 `results/`. DUD-E evaluation also uses the shared screening-training features.
 
 ## Train
