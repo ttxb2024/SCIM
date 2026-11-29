@@ -8,6 +8,7 @@ import io
 import json
 import shutil
 import tarfile
+import urllib.request
 from pathlib import Path, PurePosixPath
 
 
@@ -43,8 +44,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--asset-dir", type=Path, required=True)
     parser.add_argument("--group", required=True)
+    parser.add_argument("--download", action="store_true", help="Download missing parts from the public GitHub Release first")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    if args.download:
+        args.asset_dir.mkdir(parents=True, exist_ok=True)
+        manifest_text = (root / "ASSET_MANIFEST.json").read_text()
+        (args.asset_dir / "ASSET_MANIFEST.json").write_text(manifest_text)
     manifest = json.loads((args.asset_dir / "ASSET_MANIFEST.json").read_text())
     entries = manifest["groups"][args.group]["parts"]
     paths = []
@@ -53,6 +59,14 @@ def main():
         if Path(name).name != name or "\\" in name:
             raise ValueError("Invalid archive part name")
         path = args.asset_dir / name
+        if args.download and (not path.exists() or path.stat().st_size != entry["bytes"]):
+            url = "https://github.com/ttxb2024/SCIM/releases/download/v1.0.0-inference/" + name
+            temporary = path.with_suffix(path.suffix + ".download")
+            print(f"Downloading {name}", flush=True)
+            request = urllib.request.Request(url, headers={"User-Agent": "SCIM-assets/1.0"})
+            with urllib.request.urlopen(request, timeout=120) as response, temporary.open("wb") as output:
+                shutil.copyfileobj(response, output, length=1024 * 1024)
+            temporary.replace(path)
         if path.stat().st_size != entry["bytes"]:
             raise ValueError(f"Size mismatch: {name}")
         digest = hashlib.sha256()

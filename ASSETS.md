@@ -25,6 +25,12 @@ Windows path. Raw-score metric reproduction needs only `screening-tables`.
 Install the Python package before inference. Uncompressed full-test token
 features are large; do not download them for metric-only verification.
 
+Alternatively, download and extract a group in one command:
+
+```bash
+python tools/extract_assets.py --asset-dir downloads --group scim-checkpoints --download
+```
+
 BindingDB features use ESM-2 `facebook/esm2_t30_150M_UR50D` and
 `DeepChem/ChemBERTa-77M-MLM`. Screening features use ESM-2
 `facebook/esm2_t33_650M_UR50D` and `DeepChem/ChemBERTa-100M-MLM`.
