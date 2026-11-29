@@ -93,8 +93,3 @@ See [docs/FORWARD.md](docs/FORWARD.md) for model computation. Checkpoints contai
 only the model architecture, inference score settings and tensors. All released
 checkpoints use learned Top-10% residue access and interaction-head scoring.
 The evaluation tables and feature caches do not require local source datasets.
-
-```bash
-python -m pip install -e '.[test]'
-pytest -q
-```

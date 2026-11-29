@@ -17,9 +17,6 @@ dependencies = [
   "rdkit>=2023.9",
 ]
 
-[project.optional-dependencies]
-test = ["pytest>=7.4"]
-
 [project.scripts]
 scim-train = "scim.cli.train:main"
 scim-evaluate-dti = "scim.cli.evaluate_dti:main"
@@ -27,7 +24,3 @@ scim-evaluate-vs = "scim.cli.evaluate_virtual_screening:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
