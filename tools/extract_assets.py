@@ -9,6 +9,7 @@ import json
 import shutil
 import tarfile
 import urllib.request
+import urllib.parse
 from pathlib import Path, PurePosixPath
 
 
@@ -49,6 +50,8 @@ def main():
     root = Path(__file__).resolve().parents[1]
     if args.download:
         args.asset_dir.mkdir(parents=True, exist_ok=True)
+        if not (root / "ASSET_MANIFEST.json").exists():
+            raise SystemExit("The asset manifest will be provided with the final Release")
         manifest_text = (root / "ASSET_MANIFEST.json").read_text()
         (args.asset_dir / "ASSET_MANIFEST.json").write_text(manifest_text)
     manifest = json.loads((args.asset_dir / "ASSET_MANIFEST.json").read_text())
@@ -60,7 +63,8 @@ def main():
             raise ValueError("Invalid archive part name")
         path = args.asset_dir / name
         if args.download and (not path.exists() or path.stat().st_size != entry["bytes"]):
-            url = "https://github.com/ttxb2024/SCIM/releases/download/v1.0.0-inference/" + name
+            tag = urllib.parse.quote(manifest["release"], safe="")
+            url = "https://github.com/ttxb2024/SCIM/releases/download/" + tag + "/" + name
             temporary = path.with_suffix(path.suffix + ".download")
             print(f"Downloading {name}", flush=True)
             request = urllib.request.Request(url, headers={"User-Agent": "SCIM-assets/1.0"})

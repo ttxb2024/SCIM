@@ -1,9 +1,8 @@
 # SCIM
 
 Sparse Conditional Interaction Modeling for drug-target interaction prediction.
-This release contains the model implementation, pretrained inference checkpoints,
-and evaluation resources for BindingDB and virtual screening. It is an inference
-release, not a training-reproduction package.
+This repository provides the model, training and evaluation code for BindingDB
+and virtual screening, together with training configurations and benchmark results.
 
 ## Install
 
@@ -17,9 +16,24 @@ PyTorch build suitable for your hardware.
 
 ## Download
 
-Download the required packages from [Releases](https://github.com/ttxb2024/SCIM/releases).
-See [ASSETS.md](ASSETS.md) for package selection and extraction.
-Precomputed features are supplied; no encoder download or other project is needed.
+Data, frozen features and checkpoints will be distributed through
+[Releases](https://github.com/ttxb2024/SCIM/releases) after the asset review.
+No asset Release is currently published. See [ASSETS.md](ASSETS.md).
+The supplied training code uses precomputed features, without another source tree.
+
+## Train
+
+After installing the full training assets:
+
+```bash
+scim-train --config configs/train/bindingdb/warm_start/fold0.yaml
+scim-train --config configs/train/bindingdb/blind_start/fold0.yaml
+scim-train --config configs/train/virtual_screening.yaml
+```
+
+All four BindingDB settings use fixed seeds 1/2/3 and validation AUROC+AUPR to
+select one checkpoint per fold. Virtual screening selects on DEKOIS target-mean
+AUROC, then AUPR. See [docs/TRAINING.md](docs/TRAINING.md) for settings.
 
 ## BindingDB
 

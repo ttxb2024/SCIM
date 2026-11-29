@@ -1,38 +1,27 @@
-# Evaluation assets
+# Assets
 
-Packages are available from the repository's
-[Releases](https://github.com/ttxb2024/SCIM/releases).
+Asset publication is pending review. No Release upload is running.
+The final release will have three independently downloadable package groups:
 
-| Package group | Contents | Needed for |
-|---|---|---|
-| `scim-checkpoints` | 20 BindingDB checkpoints and one shared screening checkpoint | Model inference |
-| `bindingdb-evaluation` | Five-fold validation/test tables and frozen token features | BindingDB evaluation |
-| `screening-tables` | Full DUD-E/LIT-PCBA test tables and compressed raw predictions | Screening metrics and inference |
-| `dude-features` | DUD-E protein and ligand token features | DUD-E inference |
-| `lit-pcba-features` | LIT-PCBA protein and ligand token features | LIT-PCBA inference |
+| Group | Contents |
+|---|---|
+| `scim-checkpoints` | 20 BindingDB checkpoints and one shared screening checkpoint |
+| `scim-data` | Training, validation and test tables, positive indices and raw screening scores |
+| `scim-features` | One shared feature collection for training and evaluation |
 
-Each package is a numbered split archive. Download every part of the chosen
-group, plus `ASSET_MANIFEST.json` and `SHA256SUMS`. Parts of different groups
-are independent. Run the following command from the repository root; it verifies
-all parts and extracts only project-relative files:
+Different encoder dimensions and indexed stores retain separate subdirectories
+under `features/`. Training and inference use the same tensors; a separate
+evaluation-only feature copy is not required. BindingDB uses ESM-2 150M /
+ChemBERTa-2 77M; screening uses ESM-2 650M / ChemBERTa-2 100M.
 
-```bash
-python tools/extract_assets.py --asset-dir /path/to/downloads --group scim-checkpoints
-```
-
-Repeat with each needed group. On Windows, use the same Python command and a
-Windows path. Raw-score metric reproduction needs only `screening-tables`.
-Install the Python package before inference. Uncompressed full-test token
-features are large; do not download them for metric-only verification.
-
-Alternatively, download and extract a group in one command:
+Packages will be split into numbered parts, with a common `ASSET_MANIFEST.json`
+and `SHA256SUMS`. After publication, download every part of the required group
+and run:
 
 ```bash
-python tools/extract_assets.py --asset-dir downloads --group scim-checkpoints --download
+python tools/extract_assets.py --asset-dir downloads --group scim-features
 ```
 
-BindingDB features use ESM-2 `facebook/esm2_t30_150M_UR50D` and
-`DeepChem/ChemBERTa-77M-MLM`. Screening features use ESM-2
-`facebook/esm2_t33_650M_UR50D` and `DeepChem/ChemBERTa-100M-MLM`.
-Protein/ligand inputs are capped at 1024/256 tokens; padding and special tokens
-are masked. Cache subsets retain the original tensors, not newly encoded inputs.
+The same command works on Windows. Optional `--download` will download missing
+parts from the release identified by the final manifest. Large feature packages
+are unnecessary for reproducing metrics from published raw predictions.

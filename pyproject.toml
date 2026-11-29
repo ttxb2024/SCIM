@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "scim-dti"
 version = "1.0.0"
-description = "Sparse Conditional Interaction Modeling: pretrained inference"
+description = "Sparse Conditional Interaction Modeling for drug-target interactions"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.24,<2",
@@ -21,6 +21,7 @@ dependencies = [
 test = ["pytest>=7.4"]
 
 [project.scripts]
+scim-train = "scim.cli.train:main"
 scim-evaluate-dti = "scim.cli.evaluate_dti:main"
 scim-evaluate-vs = "scim.cli.evaluate_virtual_screening:main"
 

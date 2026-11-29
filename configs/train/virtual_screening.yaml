@@ -1,0 +1,77 @@
+experiment:
+  dataset: pdbbind_dekois
+  setting: virtual_screening
+seed: 2
+virtual_screening: true
+paths:
+  train_csv: data/virtual_screening/train/train.csv
+  valid_csv: data/virtual_screening/validation/dekois.csv
+  positive_index: data/virtual_screening/train/positive_indices.json
+  feature_dirs:
+  - features/virtual_screening/base
+  - features/virtual_screening/dekois
+  - features/virtual_screening/supplemental
+  output_dir: runs/virtual_screening
+model:
+  protein_feature_dim: 1280
+  ligand_feature_dim: 768
+  ligand_intermediate_dim: 512
+  hidden_dim: 256
+  num_probe_tokens: 64
+  num_blocks: 10
+  num_attention_heads: 8
+  ffn_dim: 1024
+  protein_update_frequency: 2
+  dropout: 0.1
+  global_protein_summary_dim: 32
+  residue_access:
+    budget: 0.1
+    selection: topk
+    reuse_positions: true
+  coupled_attention:
+    head_relation_dim: 32
+    message_code_dim: 32
+objective:
+  interaction_weight: 0.5
+  alignment_weight: 5.0
+  ranking_weight: 1.0
+  ranking_mode: listwise
+  ranking_temperature: 0.05
+  ranking_label_smoothing: 0.1
+  classification_reduction: group_mean
+  classification_label_smoothing: 0.05
+  interaction_pool_temperature: null
+  alignment_pool_temperature: 0.05
+  alignment_loss: sigmoid
+  alignment_normalization: valid_pairs
+optimization:
+  learning_rate: 1.5e-05
+  weight_decay: 0.05
+  batch_size: 64
+  validation_batch_size: 128
+  gradient_accumulation_steps: 16
+  accumulation_policy: reference_fixed_epoch
+  group_complete_anchors: true
+  max_epochs: 14
+  patience: 30
+  warmup_epochs: 2.0
+  schedule_horizon_epochs: 12
+  end_learning_rate: 3.0e-06
+  sam_rho: 0.03
+  grad_scaler_initial_scale: 2048.0
+  reset_scaler_each_epoch: true
+  normalize_partial_accumulation: true
+  audit_parameter_updates: true
+selection:
+  split: validation
+  head: interaction
+  metric: mean_auroc
+  tie_break_metric: mean_aupr
+runtime:
+  device: cuda:0
+  num_workers: 2
+  persistent_workers: true
+  prefetch_factor: 2
+  torch_num_threads: 2
+  torch_num_interop_threads: 1
+  preserve_reference_random_stream: true
