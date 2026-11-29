@@ -2,6 +2,8 @@
 
 Run `scim-train --config <yaml>` after installing the full data and feature assets.
 Configurations use project-relative data paths; outputs are written under `runs/`.
+BindingDB training and evaluation share `configs/bindingdb/<setting>/foldN.yaml`.
+Virtual screening uses `configs/virtual_screening.yaml`.
 Frozen ESM-2 and ChemBERTa-2 features are inputs, not trainable encoders.
 The model forward and interaction-only inference rule are unchanged.
 

@@ -18,9 +18,10 @@ dependencies = [
 ]
 
 [project.scripts]
-scim-train = "scim.cli.train:main"
-scim-evaluate-dti = "scim.cli.evaluate_dti:main"
-scim-evaluate-vs = "scim.cli.evaluate_virtual_screening:main"
+scim-train = "scripts.train:main"
+scim-evaluate-dti = "scripts.evaluate_dti:main"
+scim-evaluate-vs = "scripts.evaluate_screening:main"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["scim", "scim.*", "scripts"]

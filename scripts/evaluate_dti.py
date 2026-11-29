@@ -57,7 +57,8 @@ def main() -> None:
             dataset,
             batch_size=int(run["evaluation"].get("batch_size", 64)),
             shuffle=False,
-            num_workers=int(run.get("runtime", {}).get("num_workers", 4)),
+            num_workers=int(run["evaluation"].get(
+                "num_workers", run.get("runtime", {}).get("num_workers", 4))),
             pin_memory=device.type == "cuda",
             collate_fn=collator,
         )

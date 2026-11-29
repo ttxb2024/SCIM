@@ -17,17 +17,38 @@ PyTorch build suitable for your hardware.
 ## Download
 
 Data, frozen features and checkpoints will be distributed through
-[Releases](https://github.com/ttxb2024/SCIM/releases). See [ASSETS.md](ASSETS.md).
+[Releases](https://github.com/ttxb2024/SCIM/releases).
 The supplied training code uses precomputed features, without another source tree.
+
+| Resource group | Contents | Extracts into |
+|---|---|---|
+| `scim-data` | BindingDB splits, screening training/validation/test tables and positive indices | `data/` |
+| `scim-checkpoints` | 20 BindingDB checkpoints and one shared screening checkpoint | `results/` |
+| `scim-features-bindingdb` | BindingDB protein and ligand features | `features/` |
+| `scim-features-screening-train` | Screening training and DEKOIS features | `features/` |
+| `scim-features-dude` | DUD-E evaluation features | `features/` |
+| `scim-features-lit-pcba` | LIT-PCBA evaluation features | `features/` |
+| `scim-predictions` | Raw screening scores for metric recomputation | `results/` |
+
+With the Release manifest, download and extract a required group:
+
+```bash
+python scripts/download_assets.py --asset-dir downloads --group scim-data --download
+```
+
+Repeat with the required resource groups. Files are verified by SHA-256 before
+extraction. Numbered parts of a group must all be present. Feature groups use
+one shared directory layout without duplicate training/evaluation copies.
+The download command also works on Windows.
 
 ## Train
 
 After installing the full training assets:
 
 ```bash
-scim-train --config configs/train/bindingdb/warm_start/fold0.yaml
-scim-train --config configs/train/bindingdb/blind_start/fold0.yaml
-scim-train --config configs/train/virtual_screening.yaml
+scim-train --config configs/bindingdb/warm_start/fold0.yaml
+scim-train --config configs/bindingdb/blind_start/fold0.yaml
+scim-train --config configs/virtual_screening.yaml
 ```
 
 All four BindingDB settings use fixed seeds 1/2/3 and validation AUROC+AUPR to
@@ -41,14 +62,14 @@ Four settings are provided, with five checkpoints per setting. For one fold:
 ```bash
 scim-evaluate-dti \
   --config configs/bindingdb/blind_start/fold0.yaml \
-  --checkpoint results/dti/bindingdb/blind_start/fold0/best.pt \
+  --checkpoint results/bindingdb/blind_start/fold0/best.pt \
   --output-dir runs/bindingdb/blind_start/fold0
 ```
 
 Use `warm_start`, `drug_cold_start`, `protein_cold_start` or `blind_start` and
 folds 0 through 4. Classification thresholds are selected on the supplied
 validation table and frozen for the test table. Archived AUROC/AUPR summaries
-are in [results/dti/metrics.csv](results/dti/metrics.csv).
+are in [results/bindingdb/metrics.csv](results/bindingdb/metrics.csv).
 
 ## Virtual screening
 
@@ -81,8 +102,8 @@ for the archived metrics.
 To reproduce metrics without model inference:
 
 ```bash
-PYTHONPATH=src python tools/recompute_screening_metrics.py \
-  --predictions results/virtual_screening/full_test/dude/predictions.csv.gz \
+python scripts/recompute_metrics.py \
+  --predictions results/virtual_screening/dude/predictions.csv.gz \
   --test-csv data/virtual_screening/test/dude.csv \
   --output-dir runs/recomputed/dude
 ```
