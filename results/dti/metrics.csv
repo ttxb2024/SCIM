@@ -1,0 +1,5 @@
+dataset,setting,folds,auroc_mean,auroc_sd,aupr_mean,aupr_sd,auroc_plus_aupr_mean
+BindingDB,Warm-start,5,0.981444,0.007261,0.975758,0.009001,1.957202
+BindingDB,Drug-cold,5,0.862086,0.027883,0.81814,0.034551,1.680226
+BindingDB,Protein-cold,5,0.704284,0.051192,0.626817,0.074461,1.331101
+BindingDB,Blind-start,5,0.699502,0.015749,0.646929,0.023929,1.346431

@@ -1,0 +1,9 @@
+paths:
+  valid_csv: data/bindingdb/splits/drug_cold_start/fold3/valid.csv
+  test_csv: data/bindingdb/splits/drug_cold_start/fold3/test.csv
+  feature_dirs:
+  - features/bindingdb_esm2_150m_chemberta2_77m
+evaluation:
+  batch_size: 64
+runtime:
+  num_workers: 2

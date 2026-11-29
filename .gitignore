@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+build/
+dist/
+local_paths.yaml
+.env
+runs/
+data/
+features/
+results/**/*.pt
+results/**/*.csv.gz

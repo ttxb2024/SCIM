@@ -1,0 +1,9 @@
+paths:
+  valid_csv: data/bindingdb/splits/warm_start/fold1/valid.csv
+  test_csv: data/bindingdb/splits/warm_start/fold1/test.csv
+  feature_dirs:
+  - features/bindingdb_esm2_150m_chemberta2_77m
+evaluation:
+  batch_size: 64
+runtime:
+  num_workers: 2
