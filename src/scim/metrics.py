@@ -15,7 +15,6 @@ from sklearn.metrics import (
 
 
 def pr_curve_auc(labels: Sequence[int], scores: Sequence[float]) -> float:
-    """Match the trapezoidal PRC-AUC used by the v1 DTI evaluator."""
     y = np.asarray(labels, dtype=np.int64)
     s = np.asarray(scores, dtype=np.float64)
     positives = int(y.sum())

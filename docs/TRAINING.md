@@ -37,4 +37,4 @@ Training needs labeled training/validation tables and frozen features covering
 their entities. Grouped screening requires anchor IDs. Warm and screening use
 the positive index for alignment masking; cold DTI builds it from training rows.
 Full benchmark tables, test-only features and released model weights are not
-needed to start training. See `ASSETS.md` for the pending resource packages.
+needed to start training.

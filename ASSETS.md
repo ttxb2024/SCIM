@@ -1,8 +1,5 @@
 # Assets
 
-Asset publication is pending review. No Release upload is running.
-The final release will have three independently downloadable package groups:
-
 | Group | Contents |
 |---|---|
 | `scim-checkpoints` | 20 BindingDB checkpoints and one shared screening checkpoint |

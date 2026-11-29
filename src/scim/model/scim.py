@@ -28,8 +28,6 @@ class SCIM(nn.Module):
         self.config = config or SCIMConfig()
         cfg = self.config.model
 
-        # Construction follows the validated implementation so migrated weights
-        # have a one-to-one destination in the public SCIM module tree.
         self.ligand_input_projection = Projection(
             cfg.ligand_feature_dim, cfg.ligand_intermediate_dim, cfg.dropout
         )

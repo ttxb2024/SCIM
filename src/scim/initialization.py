@@ -10,7 +10,6 @@ from .model.scim import SCIM
 
 
 def initialize_training_model(config, *, preserve_reference_random_stream: bool = False):
-    """Preserve reference seed draws without retaining inactive parameter trees."""
     if not preserve_reference_random_stream:
         return SCIM(config)
     cfg = config.model
@@ -20,7 +19,6 @@ def initialize_training_model(config, *, preserve_reference_random_stream: bool 
     ligand_input = Projection(cfg.ligand_feature_dim, cfg.ligand_intermediate_dim, cfg.dropout)
     ligand_interaction = Projection(cfg.ligand_intermediate_dim, cfg.hidden_dim, cfg.dropout)
     protein_alignment = Projection(cfg.hidden_dim, cfg.hidden_dim, cfg.dropout)
-    # This discarded initializer accounts for a reference-only projection.
     Projection(cfg.protein_feature_dim, cfg.hidden_dim, cfg.dropout)
     ligand_alignment = Projection(cfg.ligand_intermediate_dim, cfg.hidden_dim, cfg.dropout)
     interaction_head = InteractionPredictionHead(cfg.hidden_dim, cfg.dropout)
@@ -30,7 +28,6 @@ def initialize_training_model(config, *, preserve_reference_random_stream: bool 
     model.protein_alignment_projection = protein_alignment
     model.ligand_alignment_projection = ligand_alignment
     model.interaction_head = interaction_head
-    # Preserve post-construction RNG state; these modules never enter SCIM.
     nn.Sequential(nn.Linear(cfg.hidden_dim*2, 512), nn.PReLU(), nn.Dropout(cfg.dropout),
                   nn.Linear(512, 512), nn.PReLU(), nn.Dropout(cfg.dropout),
                   nn.Linear(512, 256), nn.PReLU(), nn.Dropout(cfg.dropout), nn.Linear(256, 2))

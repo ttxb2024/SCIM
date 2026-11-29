@@ -17,8 +17,7 @@ PyTorch build suitable for your hardware.
 ## Download
 
 Data, frozen features and checkpoints will be distributed through
-[Releases](https://github.com/ttxb2024/SCIM/releases) after the asset review.
-No asset Release is currently published. See [ASSETS.md](ASSETS.md).
+[Releases](https://github.com/ttxb2024/SCIM/releases). See [ASSETS.md](ASSETS.md).
 The supplied training code uses precomputed features, without another source tree.
 
 ## Train

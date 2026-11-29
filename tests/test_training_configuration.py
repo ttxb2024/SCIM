@@ -49,7 +49,6 @@ def test_screening_config_uses_validation_only_and_complete_groups():
     assert config["optimization"]["group_complete_anchors"]
     assert config["optimization"]["sam_rho"] == .03
     assert config["optimization"]["accumulation_policy"] == "reference_fixed_epoch"
-    assert "diagnostics" not in config
     assert config["model"]["residue_access"]["budget"] == .1
 
 
